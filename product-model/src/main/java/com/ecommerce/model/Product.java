@@ -118,6 +118,12 @@ public class Product {
         if (status == ProductStatus.ARCHIVED) {
             throw new BusinessRuleException("Archived product can not be activated");
         }
+        if (!configurable && !options.isEmpty() && variants.isEmpty()) {
+            throw new BusinessRuleException("Product with options needs at least one variant");
+        }
+        if (configurable && options.stream().anyMatch(o -> o.isRequired() && o.getValues().isEmpty())) {
+            throw new BusinessRuleException("Required option has no values");
+        }
         this.status = ProductStatus.ACTIVE;
     }
 

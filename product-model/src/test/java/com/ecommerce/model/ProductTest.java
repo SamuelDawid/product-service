@@ -325,8 +325,6 @@ class ProductTest {
         assertThat(thrown).isInstanceOf(UnsupportedOperationException.class);
     }
 
-    // ===================== pomocnicze =====================
-
     private static ProductOptionValue optionValue(String name, String grossDelta, boolean isDefault) {
         return new ProductOptionValue(null, name, PriceDelta.fromGross(new BigDecimal(grossDelta), VAT_23), isDefault);
     }

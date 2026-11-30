@@ -31,9 +31,6 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         return problem(HttpStatus.CONFLICT, "Business rule violated", ex.getMessage());
     }
 
-    /**
-     * Domyślna odpowiedź nie mówi, które pole jest błędne. Dodajemy listę pól z komunikatami.
-     */
     @Override
     protected ResponseEntity<Object> handleMethodArgumentNotValid(MethodArgumentNotValidException ex,
                                                                   HttpHeaders headers,
